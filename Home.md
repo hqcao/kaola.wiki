@@ -54,6 +54,9 @@
 	* <a href="#ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送</a>
 	* <a href="#ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送</a>
 	* <a href="#ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调</a>
+* 出库申请相关
+    * <a href="#ReceiptGoodsOrderCallback">出库申请接口</a>
+    * <a href="#ReceiptGoodsOrderCallback">出库申请审核结果推送</a>
 * 其他
 	* <a href="#SkuDeclarationCallback">报关报检单号回传接口</a>
 	* <a href="#PackVideoCallback">打包视频回传接口</a>
@@ -88,9 +91,7 @@ sign | String（不超过2000个字符） | 是 | rsa加密，对body部分做�
 
 
 <span id="CommonResponseParam"></span>
-
 ###通用响应参数
-
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 success|boolean|是|是否调用成功
@@ -1995,7 +1996,92 @@ abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptG
 }
 ````
 
+## 出库申请相关
+### 出库申请接口（WMS服务商 -> 网易考拉）
+请求URI:
 
+请求参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+apply_no	| String	| 是	| 申请单号
+type	| int	| 是	| 申请类型（100：次品报废）
+reason	| int	| 是	| 申请原因（100：次品出库）
+remark	| String	| 否	| 备注
+apply_items	| List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是	| 申请单明细
+
+示例：
+
+````
+{
+  "reason": "出库申请单的原因",
+  "apply_no": "apply123456",
+  "type":100,
+  "apply_items": [{
+    "sku_id": "34922-68a3e5516d7a7dc21fbe0e7ee13bfc1c",
+    "good_count": 10,
+    "bad_count": 10,
+    "primary_defective_count": 10,
+    "secondary_defective_count": 10,
+    "advent_count": 10,
+    "batch_detail": [{
+        "batch_no": "6e119db085fb0045f9224cbdf7de9f1a",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      },
+      {
+        "batch_no": "4d45c03b678c12e2487fb8b20c673ba0",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      }
+    ],
+    "trace_detail": [{
+        "inbound_no": "714721",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      },
+      {
+        "inbound_no": "359102",
+        "good_count": 10,
+        "bad_count": 10,
+        "primary_defective_count": 10,
+        "secondary_defective_count": 10,
+        "advent_count": 10
+      }
+    ]
+  }]
+}
+````
+
+### 出库申请审核结果推送（网易考拉 -> WMS服务商）
+请求URI：
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+result | int |是|审核结果: 1:拒绝；0：通过
+applyNo | String |是|出库申请单号
+relatedNo | String | 否 |关联出库单号（result为0时必填）
+
+示例：
+
+````
+{
+  "result": 0,
+  "apply_no": "OUT-APPLY-20181527128560151",
+  "related_no": "20181527128560151"
+}
+````
 ## 其他
 <span id ="SkuDeclarationCallback"></span>
 ### 报关报检单号回传接口(WMS服务商 -> 网易考拉)
