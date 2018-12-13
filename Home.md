@@ -1399,6 +1399,7 @@ check_no|String|是|仓库库存调整单号
 type|int|是|库存调整单类型 0:普通库存调整单 1:质检报告库存调整单(仅支持次品转到一级残次，二次残次和临期三个质量等级)
 relate_id|String|否|相关单号 当type=1时，该值回传<a href="#QualityReportPush">质检报告推送</a>时的qc_id，其他情况下该值为空
 remark|String|否|备注
+adjust_reason|int|否|调整原因(库内单据审批流线上化的仓库必须传此字段): 1仓库致残 2仓库效期维护错误 3商品品质异常（非仓库原因） 4临期品转残 5QC/国检抽检致残 6QC效期解读错误 7维修后转良 8放宽标准转良
 inventory|List\<<a href="#InventoryAdjustmentInfo">InventoryAdjustmentInfo</a>\>|是|库存调整明细
 
 示例：
