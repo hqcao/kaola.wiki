@@ -1041,8 +1041,8 @@ receiver_name| String |是|收件人姓名
 receiver_mobile| String |是|收件人手机
 receiver_phone| String |是|收件人固定电话
 
-<span id="UserOrderCallback"></span>
-###用户订单出库回调接口(WMS服务商 -> 网易考拉)
+<a id="UserOrderCallback">用户订单出库回调接口(WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/userorder/callback
 
@@ -1073,8 +1073,8 @@ surcharge_list|List\<<a href="#Surcharge">Surcharge</a>\>|否|订单额外附加
 order_items|List\<<a href="#UserOrderSkuDetail">UserOrderSkuDetail</a>\>|否|物品清单，发货（300）时需要填写物品列表，其他子状态不需要
 lack_items|List\<<a href="#OrderLackDetail">OrderLackDetail</a>\>|否|缺货详细清单，分拣缺货（400）时需要填写物品列表，其他子状态不需要
 
-<span id ="OrderPayInfo"></span>
-### 订单推送支付信息模型(OrderPayInfo)
+<a id ="OrderPayInfo"> 订单推送支付信息模型(OrderPayInfo)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 payment_id|String||支付交易号 支付公司提供
@@ -1086,8 +1086,8 @@ pay_amount|BigDecimal||支付金额 单位：元 币种：通常为人民币
 pay\_currency\_code|String||支付币制代码
 pay\_rmb\_amount| BigDecimal ||人民币金额 单位：元
 
-<span id ="OrderItem"></span>
-### 订单推送商品对象模型(OrderItem)
+<a id ="OrderItem">订单推送商品对象模型(OrderItem)</a>
+ 
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1121,23 +1121,23 @@ order\_detail\_tax|BigDecimal|否|订单明细税额 上海保税仓使用
 
 
 
-<span id ="OrderPackMatsDetail"></span>
-### 订单推送包材推荐对象模型(OrderPackMatsDetail)
+<a id ="OrderPackMatsDetail">订单推送包材推荐对象模型(OrderPackMatsDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 box_pn|String||纸箱型号
 box_name|String||纸箱名称
 pack\_goods\_infos|List\<<a href="#OrderPackGoodsInfo">OrderPackGoodsInfo</a>\>||包材对应的商品详情
 
-<span id ="OrderPackGoodsInfo"></span>
-### 订单推送包材中的商品对象模型(OrderPackGoodsInfo)
+<a id ="OrderPackGoodsInfo">订单推送包材中的商品对象模型(OrderPackGoodsInfo)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
 qty|int|是|商品数量
 
-<span id ="OrderFeeInfo"></span>
-### 订单推送费用对象模型(OrderFeeInfo)
+<a id ="OrderFeeInfo">订单推送费用对象模型(OrderFeeInfo)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 tax| String ||订单对应产生的税费 币种: 人民币 单位:元
@@ -1146,36 +1146,36 @@ insurance| String ||保费 币种: 人民币 单位:元
 deduction_amount| String ||购抵扣金额 币种: 人民币 单位:元
 deduction_note|String||抵扣金额说明抵扣金额为0时填”无”，String类型
 
-<span id ="OrderInvoiceFlag"></span>
-### 订单推送发票对象模型(OrderInvoiceFlag)
+<a id ="OrderInvoiceFlag">订单推送发票对象模型(OrderInvoiceFlag)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sellerTaxName|String|是|销方税号名称(注意这里是驼峰的)
 num|int|是|发票数量
 
-<span id ="OrderPackageMaterial"></span>
-### 订单出库运单包材对象模型(OrderPackageMaterial)
+<a id ="OrderPackageMaterial">订单出库运单包材对象模型(OrderPackageMaterial)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 billno|String|是|运单号
 order\_package\_material\_list|List\<<a href="#PackageMateria">PackageMateria</a>\>|是|
 
-<span id ="PackageMateria"></span>
-### 订单出库包材对象模型(PackageMateria)
+<a id ="PackageMateria">订单出库包材对象模型(PackageMateria)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 package\_material\_code|String|是|包材编码
 package\_material\_num|int|是|包材使用的数量
 
-<span id ="Surcharge"></span>
-### 订单出库额外附加费模型(Surcharge)
+<a id ="Surcharge">订单出库额外附加费模型(Surcharge)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 surcharge_code|String|是|额外费用编码
 surcharge_num|int|是|额外费用数量
 
-<span id ="OrderLackDetail"></span>
-### 订单出库缺货对象模型(OrderLackDetail)
+<a id ="OrderLackDetail">订单出库缺货对象模型(OrderLackDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1184,8 +1184,8 @@ reason|int|是|缺货原因 1：实物缺货 2：商品质量问题 3：效期�
 responsibility|int|是|责任方 1：仓库 2：非仓库
 remark|String|否| 其他原因 reason = 5 时必填
 
-<span id ="UserOrderSkuOriginDetail"></span>
-### 订单出库商品溯源模型(UserOrderSkuOriginDetail)
+<a id ="UserOrderSkuOriginDetail">订单出库商品溯源模型(UserOrderSkuOriginDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 purchase_id|String (不超过64个字符)|是|入库单号 订单出库溯源场景下既采购单号
@@ -1193,8 +1193,8 @@ batch_id|String|是|批次id 仓库定义的批次号
 expire_date|String|是|失效日期 格式：yyyy-MM-dd
 count|int|是|当前采购单下，批次下商品的数量
 
-<span id ="UserOrderSkuDetail"></span>
-### 订单出库商品模型(UserOrderSkuDetail)
+<a id ="UserOrderSkuDetail">订单出库商品模型(UserOrderSkuDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1209,8 +1209,8 @@ batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|�
 
 ## 用户订单退货入库场景
 
-<span id ="ReturnOrderPush"></span>
-### 用户退货订单推送接口(ReturnOrderPush)
+<a id ="ReturnOrderPush">用户退货订单推送接口(ReturnOrderPush)</a>
+
 
 请求URI：由WMS服务商定义
 
@@ -1239,8 +1239,8 @@ invt_no|String||申请退货的原始清单编号
 pre_no|String||预录入编号
 inventory|List\<<a href="#ReturnOrderSkuDetail">ReturnOrderSkuDetail</a>\>||售后服务单明细
 
-<span id ="ReturnOrderCallback"></span>
-### 用户退货订单入库回调接口(ReturnOrderCallback)
+<a id ="ReturnOrderCallback">用户退货订单入库回调接口(ReturnOrderCallback)</a>
+
 
 请求URI：/wms/returnorder/callback
 
@@ -1254,8 +1254,8 @@ remark|String|否|备注
 inventory|List\<<a href= "#ReturnOrderCallbackSkuDetail">ReturnOrderCallbackSkuDetail</a>\>|是|退货明细
 
 
-<span id ="ReturnOrderFailCallback"></span>
-### 用户退货订单入库失败回调接口(ReturnOrderFailCallback)
+<a id ="ReturnOrderFailCallback">用户退货订单入库失败回调接口(ReturnOrderFailCallback)</a>
+
 
 请求URI：/wms/returnorder/failcallback
 
@@ -1268,8 +1268,8 @@ order_id| String |是|订单号
 remark| String |是|备注
 
 
-<span id ="ReturnOrderSkuDetail"></span>
-### 退货单商品模型(ReturnOrderSkuDetail)
+<a id ="ReturnOrderSkuDetail">退货单商品模型(ReturnOrderSkuDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1291,8 +1291,8 @@ unit|String|否|计量单位 退货入保税区必填
 note|String|否|备注 退货入保税区必填
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
 
-<span id ="ReturnOrderCallbackSkuDetail"></span>
-### 退货单入库回调商品模型(ReturnOrderCallbackSkuDetail)
+<a id ="ReturnOrderCallbackSkuDetail">退货单入库回调商品模型(ReturnOrderCallbackSkuDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|商品skuId
@@ -1309,8 +1309,8 @@ batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|�
 
 ## 库存相关
 
-<span id ="InventoryQuery"></span>
-### 库存查询接口(网易考拉->WMS服务商)
+<a id ="InventoryQuery">库存查询接口(网易考拉->WMS服务商)</a>
+
 
 请求URI：由WMS服务商定义
 
@@ -1370,8 +1370,8 @@ inventory|List\<<a href="#SkuInventory">SkuInventory</a>\>|是|商品库存模�
 }
 ````
 
-<span id ="SkuInventory"></span>
-### 商品库存模型(SkuInventory)
+<a id ="SkuInventory">商品库存模型(SkuInventory)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)||SkuId
@@ -1425,8 +1425,8 @@ inventory|List\<<a href="#InventoryAdjustmentInfo">InventoryAdjustmentInfo</a>\>
 }
 ````
 
-<span id ="InventoryAdjustmentInfo"></span>
-### 库存调整对象模型(InventoryAdjustmentInfo)
+<a id ="InventoryAdjustmentInfo">库存调整对象模型(InventoryAdjustmentInfo)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id| String |是|SkuId
@@ -1438,8 +1438,8 @@ count|int|是|调整的数量
 
 ## 商品资料相关
 
-<span id ="GoodsInfoPush"></span>
-### 商品资料推送接口(网易考拉 -> WMS服务商)
+<a id ="GoodsInfoPush">商品资料推送接口(网易考拉 -> WMS服务商)</a>
+
 
 请求URI：由WMS服务商定义
 
@@ -1496,8 +1496,8 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
 }
 ````
 
-<span id ="GoodsInfoQuery"></span>
-### 商品资料查询接口(WMS服务商 -> 网易考拉)
+<a id ="GoodsInfoQuery">商品资料查询接口(WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/skuinfo/query
 
@@ -1571,8 +1571,8 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
 }
 ````
 
-<span id="SkuBaseInfo"></span>
-### 商品基础信息模型(SkuBaseInfo)
+<a id="SkuBaseInfo">商品基础信息模型(SkuBaseInfo)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|仓库SkuId
@@ -1627,8 +1627,8 @@ item\_no|String (不超过20个字符)|否|项号
 item\_no\_name|String (不超过20个字符)|否|项号名称
 batch_attribute |List\<String\>|是|批次属性列表以半角逗号分隔 purchase\_id:采购单号 production\_date:生产日期 expiration\_date: 失效日期 production\_batch: 生产批次 origin\_country:原产国
 
-<span id ="GoodsPacSpecificationPush"></span>
-### 商品箱规推送接口(网易考拉 -> WMS服务商)
+<a id ="GoodsPacSpecificationPush">商品箱规推送接口(网易考拉 -> WMS服务商)</a>
+
 
 请求URI：由WMS服务商提供
 
@@ -1670,8 +1670,8 @@ is_default| int |是|是否默认箱柜0 否,1 是
 }
 ````
 
-<span id ="GoodsInfoUpload"></span>
-### 商品资料上传接口(WMS服务商 -> 网易考拉)
+<a id ="GoodsInfoUpload">商品资料上传接口(WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/skuinfo/upload
 
@@ -1706,8 +1706,8 @@ goods\_info\_list|List\<<a href="#StorageSkuBaseInfo">StorageSkuBaseInfo</a>\>|�
 }
 ````
 
-<span id ="StorageSkuBaseInfo"></span>
-### 仓库商品资料模型(StorageSkuBaseInfo)
+<a id ="StorageSkuBaseInfo">仓库商品资料模型(StorageSkuBaseInfo)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|SkuId
@@ -1736,8 +1736,8 @@ is_dangerous|Integer|是|是否是危险品
 
 
 ## 快速理货相关
-<span id="ReceiptGoodsOrderCallback"></span>
-###收货报告回调接口 (WMS服务商 -> 网易考拉)
+<a id="ReceiptGoodsOrderCallback">收货报告回调接口 (WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/receiptgoodsorder/callback
 
@@ -1855,8 +1855,8 @@ inbound_orders|List\<<a href="#ReceiptGoodsInboundDTO">ReceiptGoodsInboundDTO</a
 	}]
 }
 ````
-<span id="ReceiptGoodsInboundDTO"></span>
-### 收货报告采购单实体(ReceiptGoodsInboundDTO)
+<a id="ReceiptGoodsInboundDTO">收货报告采购单实体(ReceiptGoodsInboundDTO)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号
@@ -1868,8 +1868,8 @@ sku\_volume\_infos|List\<<a href="#SkuVolumeInfo">SkuVolumeInfo</a>\>|否|sku体
 inbound_details|List\<<a href="#ReceiptGoodsInboundDetailDTO">ReceiptGoodsInboundDetailDTO</a>\>|是|收货明细
 abnormal_details|List\<<a href="#ReceiptGoodsAbnormalDetailDTO">ReceiptGoodsAbnormalDetailDTO</a>\>|否|异常数据行
 
-<span id="ReceiptGoodsInboundDetailDTO"></span>
-### 理货单入库明细(ReceiptGoodsInboundDetailDTO)
+<a id="ReceiptGoodsInboundDetailDTO">理货单入库明细(ReceiptGoodsInboundDetailDTO)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -1898,8 +1898,8 @@ reject_count| Integer |是|拒收数量
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|入库批次明细
 trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|出入库溯源明细(兼容老的溯源接口，后续废弃)
 
-<span id="ReceiptGoodsAbnormalDetailDTO"></span>
-### 理货异常数据行(ReceiptGoodsAbnormalDetailDTO)
+<a id="ReceiptGoodsAbnormalDetailDTO">理货异常数据行(ReceiptGoodsAbnormalDetailDTO)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 storage\_abnormal\_detail\_id|String (不超过255个字符)|是|仓库的异常数据id
@@ -1912,8 +1912,8 @@ abnormal_count|Integer|是|异常数量
 remark|String|否|仓库备注
 batch\_due\_date|String|否|批次到期日 yyyy-MM-dd 异常类型为高临期和低临期时必填
 
-<span id="ReceiptGoodsOrderAuditStatePush"></span>
-###收货报告审核结果推送 (网易考拉 -> WMS服务商)
+<a id="ReceiptGoodsOrderAuditStatePush">收货报告审核结果推送 (网易考拉 -> WMS服务商)</a>
+
 
 请求URI：由wms服务商提供
 
@@ -1931,8 +1931,8 @@ storage\_receipt\_num|String（不超过255个字符）|是|仓库收货单号
 }
 ````
 
-<span id="ReceiptGoodsOrderAbnormalTaskPush"></span>
-###异常任务处理意见推送 (网易考拉 -> WMS服务商)
+<a id="ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送 (网易考拉 -> WMS服务商)</a>
+
 
 请求URI：由wms服务商提供
 
@@ -1958,8 +1958,8 @@ related\_order\_type|Integer|否|异常关联单据类型 1采购单 2属性调�
 }
 ````
 
-<span id="ReceiptGoodsOrderAbnormalTaskCallback"></span>
-###异常任务处理结果回调 (WMS服务商 -> 网易考拉)
+<a id="ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调 (WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/abnormaldetail/callback
 
@@ -2082,8 +2082,8 @@ relatedNo | String | 否 |关联出库单号（result为0时必填）
 }
 ````
 ## 其他
-<span id ="SkuDeclarationCallback"></span>
-### 报关报检单号回传接口(WMS服务商 -> 网易考拉)
+<a id ="SkuDeclarationCallback">报关报检单号回传接口(WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/skudeclaration/callback
 
@@ -2117,8 +2117,8 @@ sku_items|List\<<a href="#SkuDeclaration">SkuDeclaration</a>\>|是|商品报关�
 }
 ````
 
-<span id ="SkuDeclaration"></span>
-### 商品报关报检单号模型(SkuDeclaration)
+<a id ="SkuDeclaration">商品报关报检单号模型(SkuDeclaration)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)|是|SkuId
@@ -2127,8 +2127,8 @@ declare_time|String|是|报关时间 格式：yyyy-MM-dd HH:mm:ss
 inspect_no|String|是|报检单号（保税仓采购入库时必填）
 inspect_time|String|是|报检时间 格式：yyyy-MM-dd HH:mm:ss
 
-<span id ="PackVideoCallback"></span>
-### 打包视频回传接口(WMS服务商 -> 网易考拉)
+<a id ="PackVideoCallback">打包视频回传接口(WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/packvideo/callback
 
@@ -2148,8 +2148,8 @@ urls|List\<String\>|是|打包视频链接
 }
 ````
 
-<span id ="DeclarationCallback"></span>
-### 清关完成回调接口(WMS服务商 -> 网易考拉)
+<a id ="DeclarationCallback">清关完成回调接口(WMS服务商 -> 网易考拉)</a>
+
 
 请求URI：/wms/declaration/callback
 
@@ -2173,8 +2173,8 @@ out_orders|List\<<a href="#GoodsPassOrder">GoodsPassOrder</a>\>|是|清关订单
 }
 ````
 
-<span id ="GoodsPassOrder"></span>
-### 订单清关信息模型(GoodsPassOrder)
+<a id ="GoodsPassOrder">订单清关信息模型(GoodsPassOrder)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 order_id|String|是|订单号
@@ -2183,8 +2183,8 @@ transport\_service\_code|String|是|物流商代码
 out_time|String|是|出关时间 格式: yyyy-MM-dd HH:mm:ss
 out_city|String|是|出关城市
 
-<span id ="storageCapacityCallback"></span>
-### 库容信息回传接口
+<a id ="storageCapacityCallback">库容信息回传接口</a>
+
 请求URI：/wms/storageCapacity/callback
 
 请求参数:
@@ -2193,8 +2193,8 @@ out_city|String|是|出关城市
 ------------- | ------------- | ------------- | -------------
 locator\_info\_list|List\<<a href="#Locator">Locator</a>\>|是|仓库库容信息列表，一次最多回传100个
 
-<span id ="Locator"></span>
-### 商品库位信息模型(Locator)
+<a id ="Locator">商品库位信息模型(Locator)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 locator_id|String|是|库位编码
@@ -2205,16 +2205,16 @@ locator_width|long|是|库位体积:宽mm
 locator_height|long|是|库位体积:高mm
 locator_items|List\<<a href="#LocatorItems">LocatorItems</a>\>|是|库位商品信息
 
-<span id ="LocatorItems"></span>
-### 商品库位信息模型(LocatorItems)
+<a id ="LocatorItems">商品库位信息模型(LocatorItems)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|skuid
 sku_capacity|long|是|商品体积mm
 batch_detail|List\<<a href="#BatchDetail" target="_self">BatchDetail</a>\>|是|出入库批次明细
 
-<span id ="StorageAcsCallback"></span>
-### 仓库回传运单和笼车关系给分拨中心接口
+<a id ="StorageAcsCallback">仓库回传运单和笼车关系给分拨中心接口</a>
+
 请求URI：/wms/acs/cageBilloNoMapCallback
 
 限制条件：必须一次性将当前笼车所有运单完整回调
@@ -2262,8 +2262,8 @@ allocate\_batch\_no|String|是|批次号
 	"allocate_batch_no":"20180928140300123"
 }
 ````
-<span id ="PushAcs"></span>
-### 运单批次信息推送接口
+<a id ="PushAcs">运单批次信息推送接口</a>
+
 
 接口描述：因为一辆快递车绑定运单号过多，为防止出现报文过大引起超时情况，采用分片推送，考拉保证所有分片信息中不出现重复运单号
 
@@ -2282,8 +2282,8 @@ total_shared|Integer|是|总分片数,若总分片数是5，则当前分片数�
 total_count|Integer|是|交接批次运单总数量
 order_billnos|List\<<a href="#OrderBillNo">OrderBillNo</a>\>|是|订单运单编号列表，一次性最多推送1000运单订单号
 
-<span id ="OrderBillNo"></span>
-### 订单运单信息模型(OrderBillNo)
+<a id ="OrderBillNo">订单运单信息模型(OrderBillNo)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 order_id|String|是|订单号
@@ -2309,8 +2309,8 @@ billno|String|是|运单号
 
 ##通用数据模型定义
 
-<span id ="SkuDetail"></span>
-### 商品出入库详情模型(SkuDetail)
+<a id ="SkuDetail">商品出入库详情模型(SkuDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String (不超过64个字符)||SkuId
@@ -2369,8 +2369,8 @@ trace_detail|List\<<a href="#TraceDetail" target="_self">TraceDetail</a>\>|否|�
 	]
 }
 ````
-<span id ="BatchDetail"></span>
-### 商品批次库存模型(BatchDetail)
+<a id ="BatchDetail">商品批次库存模型(BatchDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 batch_no|String (不超过64个字符)|否|批次号 详情见<a href="#BatchInterpretation">批次相关概念（回传必传）</a>
@@ -2383,8 +2383,8 @@ secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|临期品数量
 sort|int|是|顺序（申报相关）
 
-<span id ="TraceDetail"></span>
-### 商品溯源库存模型(TraceDetail)
+<a id ="TraceDetail">商品溯源库存模型(TraceDetail)</a>
+
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过64个字符)|是|入库单号（溯源场景就是采购单号）
