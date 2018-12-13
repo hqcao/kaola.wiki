@@ -1386,8 +1386,7 @@ secondary\_defective\_count|int|是|二级残次数量
 advent_count|int|是|出入库临期品数量
 batch_detail|List\<<a href="#BatchDetail">BatchDetail</a>\>|是|批次明细
 
-<span id ="InventoryAdjustment"></span>
-### 库存调整接口(WMS服务商 -> 网易考拉)
+<a id ="InventoryAdjustment">库存调整接口(WMS服务商 -> 网易考拉)</a>
 
 请求URI：/wms/inventory/adjustment
 
