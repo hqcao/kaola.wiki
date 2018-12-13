@@ -473,8 +473,8 @@ inbound_no |String (不超过100个字符)|否|转出仓的采购入库单号（
 total\_advice\_count|int|否|总出库单数（TC场景）
 advice_id|String|否|转运建议ID（TC场景）
 remark|String (不超过200个字符)|否|备注
-storage_id|long|否|转入仓仓库id,转仓单必填
-storage_name|String (不超过512个字符)|否|转入仓仓库名称,转仓单必填
+in_storage_id|long|否|转入仓仓库id,转仓单必填
+in_storage_name|String (不超过512个字符)|否|转入仓仓库名称,转仓单必填
 sku_details|List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>|是|SKU出入库明细
 
 示例：
