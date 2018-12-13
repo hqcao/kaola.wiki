@@ -1996,7 +1996,7 @@ abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptG
 ## 出库申请相关
 <a id="outboundApply">出库申请接口（WMS服务商 -> 网易考拉）</a>
 
-请求URI:
+请求URI:/wms/outbound/apply
 
 请求参数：
 
