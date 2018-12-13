@@ -3,7 +3,7 @@
 ### 目录
 
 * 通用参数定义
-	* <a href="#CommonRequestParam">通用请求参数</a>
+	* <a href="#CommonRequestParam" id="CommonRequestParam">通用请求参数</a>
 	* <a href="#CommonResponseParam">通用响应参数</a>
 * 批次相关
 	* <a href="#BatchInterpretation">批次相关概念</a>
@@ -74,7 +74,7 @@
 ##通用参数定义
 
 <span id="CommonRequestParam"></span>
-###通用请求参数
+###通用请求参数(#CommonRequestParam)
 
 注：以下通用请求参数均放在http请求的head参数中，业务参数序列化成Json对象放在POST请求的Body中。
 
