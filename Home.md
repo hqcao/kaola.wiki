@@ -55,8 +55,8 @@
 	* <a href="#ReceiptGoodsOrderAbnormalTaskPush">异常任务处理意见推送</a>
 	* <a href="#ReceiptGoodsOrderAbnormalTaskCallback">异常任务处理结果回调</a>
 * 出库申请相关
-    * <a href="#ReceiptGoodsOrderCallback">出库申请接口</a>
-    * <a href="#ReceiptGoodsOrderCallback">出库申请审核结果推送</a>
+    * <a href="#outboundApply">出库申请接口</a>
+    * <a href="#outboundApplyResult">出库申请审核结果推送</a>
 * 其他
 	* <a href="#SkuDeclarationCallback">报关报检单号回传接口</a>
 	* <a href="#PackVideoCallback">打包视频回传接口</a>
@@ -1999,7 +1999,8 @@ abnormal_detail|<a href="#ReceiptGoodsAbnormalDetailDTO" target="_self">ReceiptG
 ````
 
 ## 出库申请相关
-### 出库申请接口（WMS服务商 -> 网易考拉）
+<a id="outboundApply">出库申请接口（WMS服务商 -> 网易考拉）</a>
+
 请求URI:
 
 请求参数：
@@ -2064,7 +2065,8 @@ apply_items	| List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是	| �
 }
 ````
 
-### 出库申请审核结果推送（网易考拉 -> WMS服务商）
+<a id="outboundApplyResult">出库申请审核结果推送（网易考拉 -> WMS服务商）</a>
+
 请求URI：
 
 请求参数
