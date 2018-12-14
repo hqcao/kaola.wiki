@@ -48,6 +48,7 @@
 	* <a href="#GoodsInfoQuery">商品资料查询接口</a>
 	* <a href="#GoodsPacSpecificationPush">商品箱规推送接口</a>
 	* <a href="#GoodsInfoUpload">商品资料上传接口</a>
+	* <a href="#GoodsParseValidPeriod">商品效期解读接口</a>
 	* <SPAN style="TEXT-DECORATION: line-through">商品类目结构查询接口(废弃)</SPAN>
 * 快速理货相关
     * <a href="#ReceiptGoodsOrderCallback">收货报告回调接口</a>
@@ -1734,6 +1735,54 @@ is_thermostat|Integer|是|是否需要恒温
 is\_disable\_aero|Integer|是|是否航空禁运
 is_dangerous|Integer|是|是否是危险品
 
+<a id ="GoodsParseValidPeriod">商品效期解读接口(WMS服务商 -> 网易考拉)</a>
+
+请求URI： /wms/skuinfo/parseValidPeriod
+
+请求参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+storage\_sku\_id|String|是|仓库SkuId
+valid\_period\_code|String|是|效期编码
+
+示例：
+
+````json
+{
+"storage_sku_id": "N21226-fd8501da8e48410092eaba32a6c1543c", 
+"valid_period_code": "12A"
+}
+````
+
+响应参数：
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+valid_period_result|<a href="#ValidPeriodResponseDTOModel">ValidPeriodResponseDTO</a>|是|效期解读结果
+
+示例：
+
+````json
+{
+	"success": true,
+	"error_code": null,
+	"error_msg": "",
+	"valid_period_result": {
+		"date_type": 1,
+		"date": 1543562767746,
+		"format_date": "2018-11-20"
+	}
+}
+````
+
+<a id ="ValidPeriodResponseDTOModel">效期解读请求响应模型(ValidPeriodResponseDTO)</a> 
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+date_type|Integer|是|效期类型 1.生产日期,2.失效日期
+date|Long|是| 效期明文, timestamp
+format_date|String|是|效期明文格式化结果, yyyy-MM-dd
 
 ## 快速理货相关
 <a id="ReceiptGoodsOrderCallback">收货报告回调接口 (WMS服务商 -> 网易考拉)</a>
