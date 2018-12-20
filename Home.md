@@ -1492,7 +1492,25 @@ sku\_base\_infos|List\<<a href="#SkuBaseInfo">SkuBaseInfo</a>\>|是|商品基础
 		"value_added_tax": "001",
 		"value_added_tax_rate": "0.17",
 		"warehouse_limit_days": 548,
-		"weight": "0.120000"
+		"weight": "0.120000",
+		"expire_risk_days": 123,
+ 		"goods_form": 0,
+		"outer_pack_material": 1,
+		"inner_pack_material": 0,
+		"press_mouth": 1,
+		"folded": 1,
+		"personal_sensitive": 1,
+		"light_luxury": 1,
+		"large_piece": 0,
+		"serial_num_control": 0,
+		"smelled": 0,
+		"gift_product": 0,
+		"easy_break": 0,
+		"high_value": 0,
+		"dangerous": 0,
+		"thermostatic": 1,
+		"hang_security_tag": 1,
+		"twice_sale": 1,
 	}]
 }
 ````
@@ -1627,6 +1645,24 @@ ciq\_record\_no|String (不超过128个字符)|否|商品国检备案号
 item\_no|String (不超过20个字符)|否|项号
 item\_no\_name|String (不超过20个字符)|否|项号名称
 batch_attribute |List\<String\>|是|批次属性列表以半角逗号分隔 purchase\_id:采购单号 production\_date:生产日期 expiration\_date: 失效日期 production\_batch: 生产批次 origin\_country:原产国
+expire_risk_days|int|否|临期高风险天数
+goods_form|int|否|商品形态; 1.固体、2.液体、3.粉末
+outer_pack_material|int|否|商品外包装材料; 1.塑料、2.纸质、3.玻璃、0.其他
+inner_pack_material|int|否|商品内包装材料; 1.塑料、2.纸质、3.玻璃、0.其他
+press_mouth|int|否|是否压嘴类; 0.否、1.是
+folded|int|否|是否可折叠; 0.否、1.是
+personal_sensitive|int|否|是否个性敏感; 0.否、1.是
+light_luxury|int|否|是否轻奢; 0.否、1.是
+large_piece|int|否|是否大件; 0.否、1.是
+serial_num_control|int|否|是否序列号管控（3C产品）; 0.否、1.是
+smelled|int|否|是否气味商品; 0.否、1.是
+gift_product|int|否|是否赠品; 0.否、1.是
+easy_break|int|否|是否易破损; 0.否、1.是
+high_value|int|否|是否高值品; 0.否、1.是
+dangerous|int|否|是否危险品; 0.否、1.是
+thermostatic|int|否|是否恒温品; 0.否、1.是
+hang_security_tag|int|否|是否挂防伪标; 0.否、1.是
+twice_sale|int|否|是否可二次售卖; 0.否、1.是
 
 <a id ="GoodsPacSpecificationPush">商品箱规推送接口(网易考拉 -> WMS服务商)</a>
 
