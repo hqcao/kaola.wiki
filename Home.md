@@ -2154,16 +2154,18 @@ apply_items	| List\<<a href="#SkuDetail" target="_self">SkuDetail</a>\>| 是	| �
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 result | int |是|审核结果: 1:拒绝；0：通过
-applyNo | String |是|出库申请单号
-relatedNo | String | 否 |关联出库单号（result为0时必填）
-
-示例：
+apply_no | String |是|出库申请单号
+related_no | String | 否 |关联出库单号（result为0时必填）
+reject_reason | String | 否 | 拒绝原因
 
 ````
+示例：
+
 {
   "result": 0,
   "apply_no": "OUT-APPLY-20181527128560151",
-  "related_no": "20181527128560151"
+  "related_no": "20181527128560151",
+  "reject_reason": "库存数据不一致"
 }
 ````
 ## 其他
