@@ -50,7 +50,7 @@
 	* <a href="#GoodsInfoUpload">商品资料上传接口</a>
 	* <a href="#GoodsParseValidPeriod">商品效期解读接口</a>
 	* <a href="#PacSpecAdjustNotify">仓库箱规重测通知接口</a>
-	* <a href="#PacSpecPush">仓库箱规数据推送接口</a>
+	* <a href="#PacSpecPush">仓库箱规数据下发接口</a>
 	* <a href="#PacSpecUpload">仓库箱规数据回传接口</a>
 	* <SPAN style="TEXT-DECORATION: line-through">商品类目结构查询接口(废弃)</SPAN>
 * 快速理货相关
@@ -1852,7 +1852,7 @@ pac_specification|int|是|箱规
    ]
 }
 ````
-<a id ="PacSpecPush">仓库箱规数据推送接口(网易考拉->WMS服务商)</a>
+<a id ="PacSpecPush">仓库箱规数据下发接口(网易考拉->WMS服务商)</a>
 
 请求URI： 由WMS服务商提供
 
