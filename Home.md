@@ -1896,7 +1896,7 @@ pac_specifications|List\<<a href="#pacSpecificationsDTO">PacSpecificationsDTO</a
 	]
 }
 ````
-<a id ="PacSpecPush">仓库箱规数据上传接口(WMS服务商->网易考拉)</a>
+<a id ="PacSpecUpload">仓库箱规数据上传接口(WMS服务商->网易考拉)</a>
 
 请求url: /wms/pacspec/upload
 
