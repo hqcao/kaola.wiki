@@ -1914,10 +1914,10 @@ pac_specifications|List\<<a href="#pacSpecificationsDTO">PacSpecificationsDTO</a
 package_barcode|String|否|外箱条码
 sku_id|String|是|仓库SKU_ID
 pac_specification|int|是|箱规（个）-  整数
-package_length|float|是|箱长（cm) - 两位小数
-package_width|float|是|箱宽（cm) - 两位小数
-package_height|float|是|箱高（cm）-  两位小数
-weight_per_pac|float|否|整箱重量（kg) - 3位小数
+package_length|BigDecimal|是|箱长（cm) - 两位小数
+package_width|BigDecimal|是|箱宽（cm) - 两位小数
+package_height|BigDecimal|是|箱高（cm）-  两位小数
+weight_per_pac|BigDecimal|否|整箱重量（kg) - 3位小数
 is_original_package|int|否|是否原箱（Y/N) 0: 否 1: 是
 original_package_sent|int|否|是否可以原箱发货（Y/N) 0: 否 1: 是
 layer_per_salver|int|否|每托层数（层/托）- 整数
