@@ -49,6 +49,9 @@
 	* <a href="#GoodsPacSpecificationPush">商品箱规推送接口</a>
 	* <a href="#GoodsInfoUpload">商品资料上传接口</a>
 	* <a href="#GoodsParseValidPeriod">商品效期解读接口</a>
+	* <a href="#PacSpecAdjustNotify">仓库箱规重测通知接口</a>
+	* <a href="#PacSpecPush">仓库箱规数据推送接口</a>
+	* <a href="#PacSpecUpload">仓库箱规数据回传接口</a>
 	* <SPAN style="TEXT-DECORATION: line-through">商品类目结构查询接口(废弃)</SPAN>
 * 快速理货相关
     * <a href="#ReceiptGoodsOrderCallback">收货报告回调接口</a>
@@ -1819,6 +1822,143 @@ valid_period_result|<a href="#ValidPeriodResponseDTOModel">ValidPeriodResponseDT
 date_type|Integer|是|效期类型 1.生产日期,2.失效日期
 date|Long|是| 效期明文, timestamp
 format_date|String|是|效期明文格式化结果, yyyy-MM-dd
+
+	
+<a id ="PacSpecAdjustNotify">仓库箱规重测通知接口(网易考拉->WMS服务商)</a>
+
+请求URI： 由WMS服务商提供
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+adjust_pac_skuids|List\<<a href="#PacSpecAdjustNotifyDto">PacSpecAdjustNotifyDto</a>\>|是|需要重测校准的箱规数据集
+
+
+<a id ="pacSpecAdjustNotifyDto">箱规重测校准通知模型(PacSpecAdjustNotifyDto)</a> 
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+sku_id|String|是|仓库SkuId
+pac_specification|int|是|箱规
+
+示例：
+
+````json
+{
+"adjust_pac_skuids": [
+	{ "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b", "pac_specification":1},
+	{ "sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b", "pac_specification":2}
+   ]
+}
+````
+<a id ="PacSpecPush">仓库箱规数据推送接口(网易考拉->WMS服务商)</a>
+
+请求URI： 由WMS服务商提供
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+pac_specifications|List\<<a href="#pacSpecificationsDTO">PacSpecificationsDTO</a>\>|是|箱规资料下发
+
+示例：
+
+````json
+ {
+	"pac_specifications": [
+		{
+			"sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
+			"package_barcode": "XXXXX",
+			"pac_specification": 1,
+			"package_length": 2.9,
+			"package_width":  2.0,
+			"package_height": 1.8,
+			"weight_per_pac": 1,
+			"is_original_package":0,
+			"original_package_sent":1,
+			"layer_per_salver":3,
+			"pac_per_layer":4
+		},
+                {
+			"sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
+			"package_barcode": "YYYYYY",
+			"pac_specification": 2,
+			"package_length": 3.91,
+			"package_width":  3.01,
+			"package_height": 2.8,
+			"weight_per_pac": 2,
+			"is_original_package":0,
+			"original_package_sent":1,
+			"layer_per_salver":3,
+			"pac_per_layer":5
+		}
+	]
+}
+````
+<a id ="PacSpecPush">仓库箱规数据上传接口(WMS服务商->网易考拉)</a>
+
+请求url: /wms/pacspec/upload
+
+请求参数
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+pac_specifications|List\<<a href="#pacSpecificationsDTO">PacSpecificationsDTO</a>\>|是|箱规资料回传
+
+<a id ="pacSpecificationsDTO">箱规资料仓库回传(进销存下发)模型(PacSpecificationsDTO)</a> 
+
+
+名称  | 类型 | 必填 | 描述
+------------- | ------------- | ------------- | -------------
+package_barcode|String|否|外箱条码
+sku_id|String|是|仓库SKU_ID
+pac_specification|int|是|箱规（个）-  整数
+package_length|float|是|箱长（cm) - 两位小数
+package_width|float|是|箱宽（cm) - 两位小数
+package_height|float|是|箱高（cm）-  两位小数
+weight_per_pac|float|否|整箱重量（kg) - 3位小数
+is_original_package|int|否|是否原箱（Y/N) 0: 否 1: 是
+original_package_sent|int|否|是否可以原箱发货（Y/N) 0: 否 1: 是
+layer_per_salver|int|否|每托层数（层/托）- 整数
+pac_per_layer|int|否|每层箱数（箱/层）-  整数
+
+
+示例：
+
+````json
+ {
+	"pac_specifications": [
+		{
+			"sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
+			"package_barcode": "XXXXX",
+			"pac_specification": 1,
+			"package_length": 2.9,
+			"package_width":  2.0,
+			"package_height": 1.8,
+			"weight_per_pac": 1,
+			"is_original_package":0,
+			"original_package_sent":1,
+			"layer_per_salver":3,
+			"pac_per_layer":4
+		},
+                {
+			"sku_id": "N9001-1805b9ce1b0742659b399e71f43ecd0b",
+			"package_barcode": "YYYYYY",
+			"pac_specification": 2,
+			"package_length": 3.91,
+			"package_width":  3.01,
+			"package_height": 2.8,
+			"weight_per_pac": 2,
+			"is_original_package":0,
+			"original_package_sent":1,
+			"layer_per_salver":3,
+			"pac_per_layer":5
+		}
+	]
+}
+````
+
 
 ## 快速理货相关
 <a id="ReceiptGoodsOrderCallback">收货报告回调接口 (WMS服务商 -> 网易考拉)</a>
