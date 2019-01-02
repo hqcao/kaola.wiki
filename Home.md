@@ -1840,7 +1840,7 @@ adjust_pac_skuids|List\<<a href="#PacSpecAdjustNotifyDto">PacSpecAdjustNotifyDto
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 sku_id|String|是|仓库SkuId
-pac_specification|int|是|箱规
+pac_specification|Integer|是|箱规
 
 示例：
 
