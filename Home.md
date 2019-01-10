@@ -257,7 +257,7 @@ sku_details|List\<<a href="#SkuBatchAttribute">SkuBatchAttribute</a>\>|是|Sku�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 inbound_no|String (不超过100个字符)|是|入库单号 采购入库时是采购单号，调拨入库时是调拨单号
-inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入库单 3:三中心转仓入库
+inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入库单
 contract_no|String (不超过128个字符)|否|合同编号
 transport\_order\_id|String (不超过200个字符)|否|提单号
 expect\_arrival\_time|String (不超过19个字符)|否|预计到货时间 格式：yyyy-MM-dd HH:mm:ss
@@ -465,7 +465,7 @@ inbound_type|int|是|入库单类型 0:采购入库 1:调拨入库 2:普通入�
 名称  | 类型 | 必填 | 描述
 ------------- | ------------- | ------------- | -------------
 outbound_no|String (不超过100个字符)|是|出库单号
-outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废，11:三中心转仓
+outbound_type|int|是|出库单类型 1:提货出库 2:分销出库 3:转仓出库 5:退货供应商 6:POP提货 7:次品报废，12:三中心转仓
 is_dispatched|ini|条件必填|分销出库时必填,是否配送 0:不配送 1:配送
 contacts|String|否|出库联系人
 phone| String |否|出库联系人电话
